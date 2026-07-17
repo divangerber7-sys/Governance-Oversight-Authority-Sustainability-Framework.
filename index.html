@@ -1,0 +1,825 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--font-sans,system-ui,sans-serif);color:var(--color-text-primary);}
+
+.top-bar{background:var(--color-background-primary);border-bottom:2px solid #C4933F;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:52px;border-radius:var(--border-radius-lg) var(--border-radius-lg) 0 0;}
+.brand{display:flex;align-items:center;gap:10px;}
+.mono{width:30px;height:30px;border:1.5px solid #C4933F;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:#C4933F;}
+.brand-name{font-size:12px;font-weight:500;color:var(--color-text-secondary);letter-spacing:0.06em;text-transform:uppercase;}
+.brand-sub{font-size:11px;color:var(--color-text-tertiary);letter-spacing:0.07em;text-transform:uppercase;}
+.meta-r{text-align:right;}
+.meta-name{font-size:12px;font-weight:500;color:var(--color-text-primary);}
+.meta-role{font-size:10px;color:#C4933F;letter-spacing:0.06em;text-transform:uppercase;}
+
+.nav{background:var(--color-background-secondary);display:flex;overflow-x:auto;border-bottom:0.5px solid var(--color-border-tertiary);}
+.nt{padding:11px 16px;font-size:11px;font-weight:500;letter-spacing:0.05em;text-transform:uppercase;color:var(--color-text-tertiary);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;}
+.nt:hover{color:var(--color-text-secondary);}
+.nt.active{color:var(--color-text-primary);border-bottom-color:#C4933F;}
+
+.page{display:none;padding:1.5rem;}
+.page.active{display:block;}
+
+.ph{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:0.5px solid var(--color-border-tertiary);}
+.pt{font-size:20px;font-weight:500;color:var(--color-text-primary);line-height:1.2;}
+.ps{font-size:12px;color:var(--color-text-secondary);margin-top:3px;}
+
+.badge{padding:3px 9px;border-radius:20px;font-size:10px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;}
+.b-success{background:var(--color-background-success);color:var(--color-text-success);}
+.b-warning{background:var(--color-background-warning);color:var(--color-text-warning);}
+.b-danger{background:var(--color-background-danger);color:var(--color-text-danger);}
+.b-info{background:var(--color-background-info);color:var(--color-text-info);}
+.b-neutral{background:var(--color-background-secondary);color:var(--color-text-secondary);border:0.5px solid var(--color-border-tertiary);}
+.b-gold{background:#FAF3E0;color:#854F0B;border:0.5px solid rgba(196,147,63,0.3);}
+
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem;margin-bottom:1.25rem;}
+.ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:0.5px solid var(--color-border-tertiary);}
+.ct{font-size:13px;font-weight:500;color:var(--color-text-primary);}
+
+.two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem;margin-bottom:1.25rem;}
+.three-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:1.25rem;margin-bottom:1.25rem;}
+.four-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:1.5rem;}
+
+.metric{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:1rem;position:relative;overflow:hidden;}
+.metric::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:#C4933F;}
+.ml{font-size:10px;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;color:var(--color-text-secondary);margin-bottom:5px;}
+.mv{font-size:24px;font-weight:500;color:var(--color-text-primary);line-height:1;font-family:var(--font-mono);}
+.md{font-size:11px;color:var(--color-text-tertiary);margin-top:3px;}
+.md.up{color:var(--color-text-success);}
+.md.dn{color:var(--color-text-danger);}
+
+.tbl{width:100%;border-collapse:collapse;}
+.tbl th{font-size:10px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-text-secondary);padding:8px 10px;text-align:left;border-bottom:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);}
+.tbl td{font-size:12px;color:var(--color-text-primary);padding:9px 10px;border-bottom:0.5px solid var(--color-border-tertiary);vertical-align:middle;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl tr:hover td{background:var(--color-background-secondary);}
+
+.block{border-left:2px solid #C4933F;padding:9px 12px;margin-bottom:9px;background:var(--color-background-secondary);border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;}
+.bt{font-size:12px;font-weight:500;color:var(--color-text-primary);margin-bottom:2px;}
+.bb{font-size:11px;color:var(--color-text-secondary);line-height:1.5;}
+
+.sec-lbl{font-size:10px;font-weight:500;letter-spacing:0.09em;text-transform:uppercase;color:#854F0B;margin-bottom:8px;margin-top:14px;padding-bottom:3px;border-bottom:0.5px solid rgba(196,147,63,0.3);}
+.sec-lbl:first-child{margin-top:0;}
+
+.field{display:flex;gap:12px;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.field:last-child{border-bottom:none;}
+.fl{font-size:10px;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;color:var(--color-text-secondary);width:160px;flex-shrink:0;padding-top:2px;}
+.fv{font-size:12px;color:var(--color-text-primary);flex:1;line-height:1.5;}
+
+.step-row{display:flex;gap:12px;padding:10px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.step-row:last-child{border-bottom:none;}
+.step-num{width:26px;height:26px;border-radius:50%;background:var(--color-background-primary);border:1.5px solid #C4933F;color:#854F0B;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0;}
+.step-body{flex:1;}
+.step-title{font-size:12px;font-weight:500;color:var(--color-text-primary);margin-bottom:2px;}
+.step-desc{font-size:11px;color:var(--color-text-secondary);line-height:1.5;}
+
+.check-row{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.check-row:last-child{border-bottom:none;}
+.chk{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:10px;font-weight:500;margin-top:1px;}
+.chk-y{background:var(--color-background-success);color:var(--color-text-success);}
+.chk-n{background:var(--color-background-danger);color:var(--color-text-danger);}
+.chk-p{background:var(--color-background-warning);color:var(--color-text-warning);}
+.chk-body{flex:1;}
+.chk-title{font-size:12px;font-weight:500;color:var(--color-text-primary);}
+.chk-desc{font-size:11px;color:var(--color-text-secondary);margin-top:1px;line-height:1.5;}
+
+.person-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem;}
+.p-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;margin-bottom:8px;}
+.p-name{font-size:13px;font-weight:500;color:var(--color-text-primary);}
+.p-role{font-size:10px;color:#854F0B;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:6px;}
+.p-detail{font-size:11px;color:var(--color-text-secondary);line-height:1.5;}
+
+.alert{border-radius:var(--border-radius-md);padding:10px 14px;margin-bottom:1.25rem;display:flex;gap:10px;align-items:flex-start;}
+.alert-bar{width:3px;border-radius:2px;align-self:stretch;flex-shrink:0;}
+.alert-body{flex:1;}
+.alert-title{font-size:12px;font-weight:500;margin-bottom:2px;}
+.alert-desc{font-size:11px;line-height:1.5;}
+.alert-warn{background:var(--color-background-warning);}
+.alert-warn .alert-bar{background:var(--color-text-warning);}
+.alert-warn .alert-title,.alert-warn .alert-desc{color:var(--color-text-warning);}
+.alert-info{background:var(--color-background-info);}
+.alert-info .alert-bar{background:var(--color-text-info);}
+.alert-info .alert-title,.alert-info .alert-desc{color:var(--color-text-info);}
+.alert-success{background:var(--color-background-success);}
+.alert-success .alert-bar{background:var(--color-text-success);}
+.alert-success .alert-title,.alert-success .alert-desc{color:var(--color-text-success);}
+
+.pb-wrap{width:100%;background:var(--color-border-tertiary);border-radius:3px;height:5px;overflow:hidden;}
+.pb{height:5px;border-radius:3px;}
+.pb-g{background:var(--color-text-success);}
+.pb-a{background:var(--color-text-warning);}
+.pb-r{background:var(--color-text-danger);}
+
+.tor-section{margin-bottom:16px;}
+.tor-heading{font-size:12px;font-weight:500;color:var(--color-text-primary);margin-bottom:6px;padding-bottom:4px;border-bottom:0.5px solid var(--color-border-tertiary);}
+.tor-item{font-size:11px;color:var(--color-text-secondary);padding:4px 0 4px 14px;position:relative;line-height:1.5;}
+.tor-item::before{content:'';position:absolute;left:4px;top:10px;width:4px;height:4px;border-radius:50%;background:#C4933F;}
+
+/* ============ PORTFOLIO DISCLAIMER (inserted) ============ */
+.portfolio-disclaimer{
+  position:sticky; top:0; z-index:9999; width:100%;
+  background:#7A1F1F; color:#ffffff;
+  font-family:Arial, Helvetica, sans-serif; font-size:13px; line-height:1.5;
+  padding:10px 16px; box-sizing:border-box; text-align:center;
+  border-bottom:3px solid #4a1212;
+}
+.portfolio-disclaimer strong{font-weight:700;}
+.portfolio-disclaimer a{color:#ffffff;text-decoration:underline;font-weight:700;cursor:pointer;}
+@media (max-width:640px){
+  .portfolio-disclaimer{font-size:12px;padding:10px 12px;}
+}
+</style>
+
+<div class="portfolio-disclaimer">
+  ⚠ <strong>Fictional company &amp; data — independent portfolio exercise by Divan Gerber.</strong>
+  All organizations, figures, and scenarios on this site are simulated for demonstration purposes.
+  Not a role held or real employer information.
+  <a onclick="showP3('about')">Read more</a>
+</div>
+
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Governance Artifacts Part 3 — Board Charter, Committee ToRs, Fit and Proper, Policy Lifecycle, Integrated Governance Summary — Divan Gerber</h2>
+
+<div>
+
+<div class="top-bar">
+  <div class="brand">
+    <div class="mono">DG</div>
+    <div>
+      <div class="brand-name">Governance Artifacts — Part 3</div>
+      <div class="brand-sub">Board Charter · Committee ToRs · Fit &amp; Proper · Policy Lifecycle · Integrated Summary</div>
+    </div>
+  </div>
+  <div class="meta-r">
+    <div class="meta-name">Divan Gerber</div>
+    <div class="meta-role">Head of GRC</div>
+  </div>
+</div>
+
+<div class="nav">
+  <div class="nt active" onclick="showP3('charter')">Board Charter</div>
+  <div class="nt" onclick="showP3('tors')">Committee ToRs</div>
+  <div class="nt" onclick="showP3('fitproper')">Fit &amp; Proper</div>
+  <div class="nt" onclick="showP3('policymgmt')">Policy lifecycle</div>
+  <div class="nt" onclick="showP3('induction')">Director induction</div>
+  <div class="nt" onclick="showP3('summary')">Integrated summary</div>
+  <div class="nt" onclick="showP3('about')">About this portfolio</div>
+</div>
+
+<!-- ===== BOARD CHARTER ===== -->
+<div id="p3-charter" class="page active">
+  <div class="ph">
+    <div>
+      <div class="pt">Board Charter</div>
+      <div class="ps">Document G-02 · Version 2.4 · Owner: Company Secretary · Board approved January 2025 · King IV Principles 5, 7, 8</div>
+    </div>
+    <span class="badge b-success">Current — v2.4</span>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="ch"><span class="ct">Purpose &amp; legal basis</span></div>
+      <div class="block">
+        <div class="bt">Purpose of the charter</div>
+        <div class="bb">The Board Charter sets out the Board's role, responsibilities, composition, and processes. It creates the governance foundation for the entire Group. Aligned to the Companies Act 71 of 2008, King IV, and FSCA regulatory requirements. Reviewed and approved annually by the full Board.</div>
+      </div>
+      <div class="block">
+        <div class="bt">Legal status</div>
+        <div class="bb">The charter supplements the Memorandum of Incorporation (MoI). Where any conflict arises between the charter and the MoI, the MoI prevails. The charter is binding on all directors and executive management.</div>
+      </div>
+      <div class="block">
+        <div class="bt">Relationship to GRC</div>
+        <div class="bb">The charter mandates the Board to oversee the Group Risk Management and Compliance Frameworks. It requires Divan Gerber to present GRC reports to the Audit &amp; Risk Committee at least quarterly, and to the full Board at least annually.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ch"><span class="ct">Board composition requirements</span></div>
+      <div class="field"><div class="fl">Minimum directors</div><div class="fv">3 directors at all times</div></div>
+      <div class="field"><div class="fl">Maximum directors</div><div class="fv">9 directors (MoI limit)</div></div>
+      <div class="field"><div class="fl">Executive directors</div><div class="fv">Maximum 2 (CEO + 1). Currently: CEO only</div></div>
+      <div class="field"><div class="fl">Independent NEDs</div><div class="fv">Majority required. Currently 3 of 5 fully independent</div></div>
+      <div class="field"><div class="fl">Board Chair</div><div class="fv">Must be independent NED. Cannot be CEO. Currently: J. van der Merwe</div></div>
+      <div class="field"><div class="fl">Lead independent director</div><div class="fv">Appointed where Chair independence questioned. Not currently required</div></div>
+      <div class="field"><div class="fl">Board diversity target</div><div class="fv">Minimum 30% gender diversity. Currently 20% — gap identified, plan in place</div></div>
+      <div class="field"><div class="fl">Director tenure limit</div><div class="fv">9 years — independence assessed thereafter. P. Mokoena approaching limit (2026)</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">Board responsibilities — reserved matters</span></div>
+    <div class="two-col" style="margin-bottom:0;">
+      <div>
+        <div class="sec-lbl">Strategy &amp; performance</div>
+        <div class="tor-item">Approve Group strategy and annual business plan</div>
+        <div class="tor-item">Set and monitor key performance indicators</div>
+        <div class="tor-item">Approve annual budget and material capital allocations</div>
+        <div class="tor-item">Oversee implementation of strategy through CEO</div>
+        <div class="tor-item">Approve acquisitions, disposals, and joint ventures above R10M</div>
+
+        <div class="sec-lbl">Risk &amp; compliance</div>
+        <div class="tor-item">Approve Group Risk Appetite Statement annually</div>
+        <div class="tor-item">Receive quarterly GRC report from Head of GRC</div>
+        <div class="tor-item">Ensure compliance with all applicable legislation</div>
+        <div class="tor-item">Approve material regulatory submissions</div>
+        <div class="tor-item">Oversee integrity of financial reporting</div>
+      </div>
+      <div>
+        <div class="sec-lbl">Governance &amp; people</div>
+        <div class="tor-item">Appoint and dismiss the CEO</div>
+        <div class="tor-item">Approve appointment of ExCo members</div>
+        <div class="tor-item">Approve executive remuneration policy and quantum</div>
+        <div class="tor-item">Ensure succession planning for CEO and critical roles</div>
+        <div class="tor-item">Conduct annual Board performance evaluation</div>
+
+        <div class="sec-lbl">Reporting &amp; disclosure</div>
+        <div class="tor-item">Approve annual financial statements</div>
+        <div class="tor-item">Approve King IV Application Register annually</div>
+        <div class="tor-item">Approve integrated or annual report</div>
+        <div class="tor-item">Approve all material public announcements (SENS)</div>
+        <div class="tor-item">Engage with shareholders and material stakeholders</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">Meeting requirements</span></div>
+    <div class="four-col">
+      <div class="metric"><div class="ml">Minimum meetings p.a.</div><div class="mv">4</div><div class="md">Quarterly board cycle</div></div>
+      <div class="metric"><div class="ml">Notice period</div><div class="mv">15</div><div class="md">Business days</div></div>
+      <div class="metric"><div class="ml">Quorum</div><div class="mv">50%</div><div class="md">+1 of directors present</div></div>
+      <div class="metric"><div class="ml">Minutes issued within</div><div class="mv">7</div><div class="md">Business days of meeting</div></div>
+    </div>
+    <div class="block">
+      <div class="bt">Agenda construction</div>
+      <div class="bb">Board agenda compiled by Company Secretary in consultation with Board Chair and CEO. GRC standing agenda item at every meeting. All board members may add items with 5 business days notice. Papers distributed minimum 5 business days before meeting.</div>
+    </div>
+    <div class="block">
+      <div class="bt">Conflicts at Board level</div>
+      <div class="bb">Directors with a conflict on any agenda item must declare at the start of the meeting and recuse from the relevant discussion and vote. Recusals recorded in minutes. Divan Gerber tracks all recusals in the Conflicts of Interest Register.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== COMMITTEE TORS ===== -->
+<div id="p3-tors" class="page">
+  <div class="ph">
+    <div>
+      <div class="pt">Committee Terms of Reference</div>
+      <div class="ps">ARC · Investment Committee · GRC Committee · Remuneration Committee · King IV Principle 8 · All Board approved January 2025</div>
+    </div>
+    <span class="badge b-success">All current</span>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">Audit &amp; Risk Committee (ARC) — Terms of Reference</span><span class="badge b-info">Chair: Dr. N. Sithole</span></div>
+    <div class="two-col" style="margin-bottom:0;">
+      <div>
+        <div class="sec-lbl">Composition</div>
+        <div class="tor-item">Minimum 3 members — all independent NEDs</div>
+        <div class="tor-item">Majority must have financial literacy (Pension Funds Act s7A)</div>
+        <div class="tor-item">At least one member with accounting or finance qualification</div>
+        <div class="tor-item">Head of GRC, CFO and CAE attend by standing invitation</div>
+        <div class="tor-item">External auditors attend at least one meeting per year without management</div>
+
+        <div class="sec-lbl">Meetings</div>
+        <div class="tor-item">Minimum 4 meetings per year (quarterly)</div>
+        <div class="tor-item">Quorum: majority of members present</div>
+        <div class="tor-item">Reports to full Board after each meeting</div>
+      </div>
+      <div>
+        <div class="sec-lbl">Mandate — audit</div>
+        <div class="tor-item">Recommend appointment / removal of external auditors</div>
+        <div class="tor-item">Review audit plan, findings and management letter</div>
+        <div class="tor-item">Oversee internal audit function and approve audit charter</div>
+        <div class="tor-item">Review interim and annual financial statements</div>
+
+        <div class="sec-lbl">Mandate — risk &amp; compliance</div>
+        <div class="tor-item">Review Group Risk Register and risk appetite quarterly</div>
+        <div class="tor-item">Receive GRC report from Divan Gerber every quarter</div>
+        <div class="tor-item">Recommend Risk Appetite Statement to Board</div>
+        <div class="tor-item">Monitor compliance with CISCA, FICA, Pension Funds Act</div>
+        <div class="tor-item">Receive regulatory correspondence updates from GRC</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">GRC Committee — Terms of Reference</span><span class="badge b-gold">Chair: Divan Gerber</span></div>
+    <div class="two-col" style="margin-bottom:0;">
+      <div>
+        <div class="sec-lbl">Purpose</div>
+        <div class="block" style="margin-top:0;">
+          <div class="bb">Management-level committee that supports Divan Gerber in executing the GRC programme. Reports to ARC. Distinct from the Board ARC — this is an operational committee, not a Board committee. Provides cross-functional GRC oversight and coordination.</div>
+        </div>
+        <div class="sec-lbl">Composition</div>
+        <div class="tor-item">Chair: Head of GRC (Divan Gerber)</div>
+        <div class="tor-item">Risk Manager, Compliance Officer, MLCO</div>
+        <div class="tor-item">All Department Heads (standing members)</div>
+        <div class="tor-item">CFO, COO, IT Manager (standing members)</div>
+        <div class="tor-item">Legal Counsel (standing member)</div>
+        <div class="tor-item">Company Secretary (secretary to committee)</div>
+      </div>
+      <div>
+        <div class="sec-lbl">Mandate</div>
+        <div class="tor-item">Review operational risk register updates monthly</div>
+        <div class="tor-item">Monitor regulatory submission calendar and track overdue items</div>
+        <div class="tor-item">Review and escalate material incidents and breaches</div>
+        <div class="tor-item">Approve departmental risk registers submitted by HODs</div>
+        <div class="tor-item">Coordinate first-line and second-line risk activities</div>
+        <div class="tor-item">Review and approve new policies at operational level</div>
+        <div class="tor-item">Review training completion and compliance culture metrics</div>
+        <div class="tor-item">Prepare input to ARC quarterly GRC report</div>
+
+        <div class="sec-lbl">Meetings</div>
+        <div class="tor-item">Monthly — first Tuesday of each month</div>
+        <div class="tor-item">Quorum: Chair + 4 members</div>
+        <div class="tor-item">Minutes to ARC within 5 business days</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="ch"><span class="ct">Investment Committee — ToR summary</span><span class="badge b-neutral">Chair: CIO</span></div>
+      <div class="sec-lbl">Composition</div>
+      <div class="tor-item">CIO (Chair), CEO, CFO, Portfolio Managers, Risk Manager</div>
+      <div class="tor-item">Compliance Officer (Naledi Pieterse) — standing Reg 28 observer</div>
+      <div class="tor-item">MLCO attends where investment decisions involve AML implications</div>
+
+      <div class="sec-lbl">Mandate</div>
+      <div class="tor-item">Approve portfolio mandates and investment policy</div>
+      <div class="tor-item">Monitor Regulation 28 limits at each meeting</div>
+      <div class="tor-item">Review concentration and counterparty risks</div>
+      <div class="tor-item">Approve new asset classes and instruments</div>
+      <div class="tor-item">Review performance versus benchmark quarterly</div>
+
+      <div class="sec-lbl">GRC interface</div>
+      <div class="block" style="margin-top:6px;">
+        <div class="bb">GRC provides Reg 28 compliance certificate at every Investment Committee meeting. Any limit breach reported to ARC within 24 hours by Divan Gerber. Investment Committee minutes reviewed by GRC for compliance implications.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ch"><span class="ct">Remuneration Committee — ToR summary</span><span class="badge b-neutral">Chair: J. van der Merwe</span></div>
+      <div class="sec-lbl">Composition</div>
+      <div class="tor-item">Board Chair (Committee Chair), minimum 2 independent NEDs</div>
+      <div class="tor-item">CEO attends by invitation — not present for own remuneration</div>
+      <div class="tor-item">CHRO and Divan Gerber attend for fit &amp; proper and conduct matters</div>
+
+      <div class="sec-lbl">Mandate</div>
+      <div class="tor-item">Recommend executive remuneration policy to Board</div>
+      <div class="tor-item">Approve CEO and ExCo remuneration packages</div>
+      <div class="tor-item">Review variable pay structures for risk alignment</div>
+      <div class="tor-item">Ensure remuneration does not incentivise excessive risk-taking</div>
+      <div class="tor-item">Review and approve succession plans for key roles</div>
+
+      <div class="sec-lbl">GRC interface</div>
+      <div class="block" style="margin-top:6px;">
+        <div class="bb">Divan Gerber advises RemCo on fit &amp; proper requirements for all proposed appointees, conduct record, CPD compliance, and FSCA key individual status prior to any appointment being confirmed.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FIT AND PROPER ===== -->
+<div id="p3-fitproper" class="page">
+  <div class="ph">
+    <div>
+      <div class="pt">Fit &amp; Proper Framework</div>
+      <div class="ps">Document — GRC operational framework · Owner: Divan Gerber · FAIS Act s8 · FSCA Board Notice 194 of 2017 · Ongoing maintenance</div>
+    </div>
+    <span class="badge b-success">Active</span>
+  </div>
+
+  <div class="alert alert-info">
+    <div class="alert-bar"></div>
+    <div class="alert-body">
+      <div class="alert-title">FSCA regulatory requirement</div>
+      <div class="alert-desc">All key individuals (KIs) of a licensed FSP must meet fit &amp; proper requirements per FAIS Act s8 and FSCA Board Notice 194 of 2017. Divan Gerber is responsible for maintaining the KI register, tracking CPD compliance, and submitting any changes to the FSCA within the required timeframes. Failure to meet F&amp;P requirements can result in licence suspension or withdrawal.</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="ch"><span class="ct">Fit &amp; proper criteria — FAIS Act</span></div>
+      <div class="block">
+        <div class="bt">Honesty &amp; integrity</div>
+        <div class="bb">No criminal convictions for dishonesty, fraud, or financial crimes. No adverse findings by any regulatory body. No dismissal for dishonesty-related conduct. Assessed at appointment and on any change in circumstances. Divan Gerber conducts background checks via accredited screening provider.</div>
+      </div>
+      <div class="block">
+        <div class="bt">Competence</div>
+        <div class="bb">Minimum qualifications as per FSCA Determination of Fit and Proper Requirements. Class of business training completed. Product-specific training completed. RE5 (and RE1 for KIs) passed. All qualifications verified against SAQA database by Divan Gerber.</div>
+      </div>
+      <div class="block">
+        <div class="bt">Continuous professional development (CPD)</div>
+        <div class="bb">Minimum 6 CPD hours per year for representatives; higher for KIs depending on category. GRC tracks CPD completion for all KIs and representatives. Non-compliance with CPD obligations must be reported to FSCA. Divan Gerber issues quarterly CPD status reports to HR and line managers.</div>
+      </div>
+      <div class="block">
+        <div class="bt">Financial soundness</div>
+        <div class="bb">KIs must not be sequestrated, provisionally or finally. Must not have been subject to an administration order within the last 5 years. Divan Gerber monitors any public records of financial distress for all KIs.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ch"><span class="ct">Key individual register — current status</span></div>
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:1rem;">
+        <div class="person-card">
+          <div class="p-avatar" style="background:var(--color-background-info);color:var(--color-text-info);">DG</div>
+          <div class="p-name">Divan Gerber</div>
+          <div class="p-role">Head of GRC — KI</div>
+          <div class="p-detail">RE1 + RE5 passed. LLB + PGDip. CPD: 32/30 hrs. FSCA approved. Background check: clear.</div>
+          <div style="margin-top:6px;"><span class="badge b-success">Fully compliant</span></div>
+        </div>
+        <div class="person-card">
+          <div class="p-avatar" style="background:var(--color-background-info);color:var(--color-text-info);">NP</div>
+          <div class="p-name">Naledi Pieterse</div>
+          <div class="p-role">Compliance Officer — KI</div>
+          <div class="p-detail">RE5 passed. BComLaw. CPD: 28/30 hrs — 2 hrs short. Background check: clear.</div>
+          <div style="margin-top:6px;"><span class="badge b-warning">CPD shortfall — Aug 2025</span></div>
+        </div>
+        <div class="person-card">
+          <div class="p-avatar" style="background:var(--color-background-info);color:var(--color-text-info);">KD</div>
+          <div class="p-name">Kagiso Dlamini</div>
+          <div class="p-role">MLCO — KI</div>
+          <div class="p-detail">RE5 passed. ACAMS. CPD: 30/30 hrs. FSCA approved. Background check: clear.</div>
+          <div style="margin-top:6px;"><span class="badge b-success">Fully compliant</span></div>
+        </div>
+        <div class="person-card">
+          <div class="p-avatar" style="background:var(--color-background-info);color:var(--color-text-info);">SD</div>
+          <div class="p-name">S. Dlamini</div>
+          <div class="p-role">CEO — KI</div>
+          <div class="p-detail">RE1 + RE5 passed. MBA. CPD: 31/30 hrs. FSCA approved. Background check: clear.</div>
+          <div style="margin-top:6px;"><span class="badge b-success">Fully compliant</span></div>
+        </div>
+      </div>
+      <div class="alert alert-warn" style="margin-bottom:0;">
+        <div class="alert-bar"></div>
+        <div class="alert-body">
+          <div class="alert-title">CPD shortfall — Naledi Pieterse</div>
+          <div class="alert-desc">2 CPD hours outstanding. Must be completed by 31 Aug 2025. GRC has enrolled Naledi in an FSCA-accredited webinar (2 hrs, 15 Aug 2025). Divan Gerber to confirm completion and update FSCA records by 31 Aug 2025.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">Fit &amp; proper assessment process — new appointments</span></div>
+    <div class="step-row">
+      <div class="step-num">1</div>
+      <div class="step-body"><div class="step-title">Pre-appointment screening</div><div class="step-desc">Before any KI or representative is appointed, Divan Gerber initiates a background check via an accredited screening provider covering criminal records, credit history, regulatory sanctions, and prior dismissals. Must be completed before offer is issued.</div></div>
+    </div>
+    <div class="step-row">
+      <div class="step-num">2</div>
+      <div class="step-body"><div class="step-title">Qualification verification</div><div class="step-desc">All stated qualifications verified against the SAQA National Learners' Records Database. RE examinations verified with INSETA. Class of business training certificates reviewed. ACAMS or other professional certifications verified with the issuing body.</div></div>
+    </div>
+    <div class="step-row">
+      <div class="step-num">3</div>
+      <div class="step-body"><div class="step-title">FSCA notification</div><div class="step-desc">Divan Gerber submits the FSCA notification of new KI appointment via the FSCA's online portal within the required timeframe. Supporting documents uploaded. Approval tracked — no KI may perform regulated functions until FSCA confirmation received.</div></div>
+    </div>
+    <div class="step-row">
+      <div class="step-num">4</div>
+      <div class="step-body"><div class="step-title">Ongoing monitoring</div><div class="step-desc">Quarterly CPD tracking. Annual declaration of continued compliance with F&amp;P requirements. Any change in circumstances (criminal proceedings, sequestration, regulatory sanction) must be reported to Divan Gerber immediately and to FSCA within required period.</div></div>
+    </div>
+    <div class="step-row">
+      <div class="step-num">5</div>
+      <div class="step-body"><div class="step-title">Departure / deregistration</div><div class="step-desc">On resignation or termination of a KI, Divan Gerber deregisters the individual with FSCA within required timeframe. Departure interview conducted. Any regulatory reportable conduct during tenure documented and assessed for reporting obligations.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== POLICY LIFECYCLE ===== -->
+<div id="p3-policymgmt" class="page">
+  <div class="ph">
+    <div>
+      <div class="pt">Policy Management Lifecycle</div>
+      <div class="ps">Document G-10 (Policy Framework) · Owner: Divan Gerber · Governs all 47 Group policies · Annual review cycle</div>
+    </div>
+    <span class="badge b-gold">47 Policies managed</span>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="ch"><span class="ct">Policy hierarchy</span></div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="background:var(--color-background-primary);border:1.5px solid #C4933F;border-radius:var(--border-radius-md);padding:10px 14px;text-align:center;">
+          <div style="font-size:12px;font-weight:500;color:var(--color-text-primary);">Level 1 — Frameworks</div>
+          <div style="font-size:11px;color:var(--color-text-secondary);margin-top:2px;">Group Governance, Risk, and Compliance Frameworks. Board approved. Top of policy hierarchy. Set overarching principles and minimum standards.</div>
+        </div>
+        <div style="text-align:center;font-size:18px;color:#C4933F;line-height:1;">↓</div>
+        <div style="background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:10px 14px;text-align:center;">
+          <div style="font-size:12px;font-weight:500;color:var(--color-text-primary);">Level 2 — Policies</div>
+          <div style="font-size:11px;color:var(--color-text-secondary);margin-top:2px;">Specific topic policies (Ethics, Risk Appetite, FICA, POPIA etc.). Board or ExCo approved depending on category. Must not contradict Level 1 frameworks.</div>
+        </div>
+        <div style="text-align:center;font-size:18px;color:#C4933F;line-height:1;">↓</div>
+        <div style="background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:10px 14px;text-align:center;">
+          <div style="font-size:12px;font-weight:500;color:var(--color-text-primary);">Level 3 — Procedures &amp; Manuals</div>
+          <div style="font-size:11px;color:var(--color-text-secondary);margin-top:2px;">Operational how-to guides that implement policies. HOD or ExCo approved. Examples: AML Procedure Manual, BCP Procedures, Incident Reporting Procedure.</div>
+        </div>
+        <div style="text-align:center;font-size:18px;color:#C4933F;line-height:1;">↓</div>
+        <div style="background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:10px 14px;text-align:center;">
+          <div style="font-size:12px;font-weight:500;color:var(--color-text-primary);">Level 4 — Templates &amp; Forms</div>
+          <div style="font-size:11px;color:var(--color-text-secondary);margin-top:2px;">Standardised forms, checklists, and templates. GRC or HOD approved. Examples: Gift Register form, Conflict Declaration form, Risk Assessment template.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ch"><span class="ct">Policy approval authorities</span></div>
+      <div class="block">
+        <div class="bt">Board-approved policies (9)</div>
+        <div class="bb">Governance Framework, Board Charter, Risk Appetite Statement, Ethics Policy, Conflicts of Interest Policy, Whistle-blower Policy, Remuneration Policy, Delegation of Authority Matrix, Fit &amp; Proper Policy. Any changes require full Board approval.</div>
+      </div>
+      <div class="block">
+        <div class="bt">ARC / ExCo-approved policies (21)</div>
+        <div class="bb">Risk Management Framework, Compliance Management Framework, all risk-specific policies, FICA Programme, POPIA Policy, TCF Framework, Cyber Risk Policy, BCP Policy. Divan Gerber recommends, ARC or ExCo approves.</div>
+      </div>
+      <div class="block">
+        <div class="bt">CEO-approved policies (11)</div>
+        <div class="bb">Operational policies not requiring Board or ARC involvement. Divan Gerber drafts, Legal reviews, CEO approves. Examples: Stakeholder Engagement Policy, Company Secretary Manual operational sections.</div>
+      </div>
+      <div class="block">
+        <div class="bt">HOD-approved procedures (6)</div>
+        <div class="bb">Departmental procedures that implement Group policies at the operational level. HOD approves, Divan Gerber confirms alignment with parent policy before final approval.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">Policy lifecycle — from draft to retirement</span></div>
+    <div class="step-row">
+      <div class="step-num">1</div>
+      <div class="step-body"><div class="step-title">Trigger — new or review</div><div class="step-desc">Policy review triggered by: scheduled annual cycle, regulatory change, material risk event, audit finding, or strategic change. Divan Gerber maintains the Policy Review Schedule and initiates the process 8 weeks before the review due date.</div></div>
+    </div>
+    <div class="step-row">
+      <div class="step-num">2</div>
+      <div class="step-body"><div class="step-title">Draft — owner prepares updated version</div><div class="step-desc">Policy owner prepares the draft. For GRC-owned policies, Divan Gerber or a nominated GRC team member drafts. Draft includes a change log summarising all amendments and the regulatory or operational basis for each change.</div></div>
+    </div>
+    <div class="step-row">
+      <div class="step-num">3</div>
+      <div class="step-body"><div class="step-title">Legal &amp; GRC review</div><div class="step-desc">All policies reviewed by Legal Counsel for legal accuracy and risk. GRC reviews for regulatory compliance alignment. Feedback incorporated. Version control maintained — draft marked clearly with "DRAFT — NOT FOR DISTRIBUTION" watermark.</div></div>
+    </div>
+    <div class="step-row">
+      <div class="step-num">4</div>
+      <div class="step-body"><div class="step-title">Stakeholder consultation</div><div class="step-desc">Relevant stakeholders consulted depending on policy scope. HODs affected by the policy review the draft and provide comments within 5 business days. GRC consolidates feedback and prepares final draft for approval.</div></div>
+    </div>
+    <div class="step-row">
+      <div class="step-num">5</div>
+      <div class="step-body"><div class="step-title">Approval</div><div class="step-desc">Submitted to the appropriate approval authority (Board, ARC, ExCo, or CEO) per the hierarchy above. Board and ARC policies tabled under a specific agenda item. Approval recorded in committee minutes.</div></div>
+    </div>
+    <div class="step-row">
+      <div class="step-num">6</div>
+      <div class="step-body"><div class="step-title">Publication &amp; communication</div><div class="step-desc">Approved policy published on Group intranet with version number and effective date. All staff notified via email. For material changes, Divan Gerber issues a policy update briefing. Policy owner confirms distribution.</div></div>
+    </div>
+    <div class="step-row">
+      <div class="step-num">7</div>
+      <div class="step-body"><div class="step-title">Training &amp; attestation</div><div class="step-desc">Where required, staff complete a short training module or read-and-acknowledge attestation within 30 days of policy publication. Completion tracked by GRC and reported to ARC quarterly. Non-completion escalated to HR.</div></div>
+    </div>
+    <div class="step-row">
+      <div class="step-num">8</div>
+      <div class="step-body"><div class="step-title">Monitoring &amp; next review date set</div><div class="step-desc">Policy entered into the Policy Register with the next review date set. GRC monitors compliance with the policy through the Compliance Monitoring Programme. Any material breach triggers an unscheduled policy review.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== DIRECTOR INDUCTION ===== -->
+<div id="p3-induction" class="page">
+  <div class="ph">
+    <div>
+      <div class="pt">Director induction pack</div>
+      <div class="ps">GRC &amp; Company Secretary joint deliverable · Issued to all new directors within 5 business days of appointment · King IV Principle 9</div>
+    </div>
+    <span class="badge b-neutral">Template — standing document</span>
+  </div>
+
+  <div class="alert alert-info">
+    <div class="alert-bar"></div>
+    <div class="alert-body">
+      <div class="alert-title">How the induction works</div>
+      <div class="alert-desc">When a new director is appointed, the Company Secretary and Divan Gerber jointly prepare and deliver the induction pack within 5 business days. A formal induction meeting is scheduled within 15 business days — attended by the Board Chair, CEO, Company Secretary, and Divan Gerber. The new director must sign the Induction Acknowledgement form confirming receipt and understanding of all materials.</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="ch"><span class="ct">Induction pack contents — checklist</span></div>
+      <div class="check-row"><div class="chk chk-y">✓</div><div class="chk-body"><div class="chk-title">Memorandum of Incorporation (MoI)</div><div class="chk-desc">The constitutional document of the company. Director must be familiar with any restrictions, conditions, or special provisions.</div></div></div>
+      <div class="check-row"><div class="chk chk-y">✓</div><div class="chk-body"><div class="chk-title">Board Charter</div><div class="chk-desc">Full copy of the current Board Charter including reserved matters, composition requirements, and meeting rules.</div></div></div>
+      <div class="check-row"><div class="chk chk-y">✓</div><div class="chk-body"><div class="chk-title">Committee Terms of Reference</div><div class="chk-desc">ToRs for all Board committees. Director told which committee(s) they are appointed to and their specific responsibilities.</div></div></div>
+      <div class="check-row"><div class="chk chk-y">✓</div><div class="chk-body"><div class="chk-title">Three-year board meeting minutes</div><div class="chk-desc">Approved minutes from the preceding 3 years of Board meetings to provide context and continuity on key decisions.</div></div></div>
+      <div class="check-row"><div class="chk chk-y">✓</div><div class="chk-body"><div class="chk-title">Group strategy and business plan</div><div class="chk-desc">Current approved Group strategy, key initiatives, and annual business plan. CEO presents the strategy briefing personally.</div></div></div>
+      <div class="check-row"><div class="chk chk-y">✓</div><div class="chk-body"><div class="chk-title">Most recent annual financial statements</div><div class="chk-desc">Audited financials for the most recent completed financial year. CFO available for a briefing session within 10 days.</div></div></div>
+      <div class="check-row"><div class="chk chk-y">✓</div><div class="chk-body"><div class="chk-title">GRC programme briefing pack</div><div class="chk-desc">Prepared by Divan Gerber. Covers the GRC framework, current risk register summary, compliance status, regulatory environment, and King IV application register.</div></div></div>
+      <div class="check-row"><div class="chk chk-y">✓</div><div class="chk-body"><div class="chk-title">Ethics and Conduct Policy</div><div class="chk-desc">Full policy with specific reference to director-level obligations, insider trading prohibitions, and conflicts of interest declaration requirements.</div></div></div>
+      <div class="check-row"><div class="chk chk-y">✓</div><div class="chk-body"><div class="chk-title">D&amp;O insurance certificate</div><div class="chk-desc">Summary of Directors &amp; Officers liability insurance coverage, limits, and key exclusions. Contact details for insurers in the event of a claim.</div></div></div>
+      <div class="check-row"><div class="chk chk-y">✓</div><div class="chk-body"><div class="chk-title">Regulatory landscape summary</div><div class="chk-desc">Prepared by GRC. Plain-language summary of CISCA, FICA, Pension Funds Act, POPIA, and the Group's licence conditions. Highlights director-specific obligations.</div></div></div>
+      <div class="check-row"><div class="chk chk-y">✓</div><div class="chk-body"><div class="chk-title">Declaration forms</div><div class="chk-desc">Independence declaration, conflicts of interest declaration, fit and proper declaration, and personal securities trading pre-clearance acknowledgement. All must be signed and returned to Divan Gerber within 5 days.</div></div></div>
+      <div class="check-row"><div class="chk chk-y">✓</div><div class="chk-body"><div class="chk-title">Induction acknowledgement form</div><div class="chk-desc">Signed by director confirming they have received, read, and understood all induction materials. Filed by Company Secretary and copy retained by GRC.</div></div></div>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="ch"><span class="ct">Induction meeting agenda</span></div>
+        <div class="step-row">
+          <div class="step-num">1</div>
+          <div class="step-body"><div class="step-title">Welcome — Board Chair (15 min)</div><div class="step-desc">Board Chair introduces the new director, explains Board culture, and shares expectations around preparation, participation, and independence.</div></div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">2</div>
+          <div class="step-body"><div class="step-title">Company overview — CEO (30 min)</div><div class="step-desc">Strategy, business model, key opportunities, and current strategic priorities. Q&amp;A encouraged. CFO available for follow-up financial briefing.</div></div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">3</div>
+          <div class="step-body"><div class="step-title">GRC briefing — Divan Gerber (45 min)</div><div class="step-desc">GRC programme overview, current risk register top risks, compliance status, regulatory environment, King IV application, and director-specific GRC obligations. Declarations collected.</div></div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">4</div>
+          <div class="step-body"><div class="step-title">Governance orientation — Company Secretary (20 min)</div><div class="step-desc">Board meeting process, minute-taking, resolution procedures, board portal access, and calendar of upcoming board and committee meetings.</div></div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">5</div>
+          <div class="step-body"><div class="step-title">Site visit and team introductions (as needed)</div><div class="step-desc">Optional site visit and informal meeting with ExCo members arranged by Company Secretary, typically within first 30 days of appointment.</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="ch"><span class="ct">Ongoing director development</span></div>
+        <div class="block">
+          <div class="bt">Annual CPD — non-executive directors</div>
+          <div class="bb">Board facilitates access to at least one governance or industry development programme per year for all NEDs. GRC tracks attendance and covers regulatory update content — Divan Gerber presents a regulatory horizon briefing at one Board meeting per year.</div>
+        </div>
+        <div class="block">
+          <div class="bt">Board site visits</div>
+          <div class="bb">Annual Board visit to operations — enables directors to engage with management and staff below ExCo level. GRC arranges a compliance and risk walk-through during the visit.</div>
+        </div>
+        <div class="block">
+          <div class="bt">Specialist briefings</div>
+          <div class="bb">GRC arranges specialist briefings on emerging topics as needed — cyber risk, COFI Act, FATF, ESG. Board cyber induction currently being arranged for Sep 2025 to address the skills gap identified in the Board evaluation.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== INTEGRATED SUMMARY ===== -->
+<div id="p3-summary" class="page">
+  <div class="ph">
+    <div>
+      <div class="pt">Integrated governance artifact summary</div>
+      <div class="ps">Complete governance document suite — all 14 artifacts across 3 modules · Divan Gerber · FY 2025</div>
+    </div>
+    <span class="badge b-gold">All 14 artifacts complete</span>
+  </div>
+
+  <div class="four-col">
+    <div class="metric"><div class="ml">Total gov artifacts</div><div class="mv">14</div><div class="md">Across 4 categories</div></div>
+    <div class="metric"><div class="ml">Board-approved</div><div class="mv">9</div><div class="md up">Highest level approval</div></div>
+    <div class="metric"><div class="ml">King IV principles</div><div class="mv">16/17</div><div class="md">1 gap — in remediation</div></div>
+    <div class="metric"><div class="ml">Overdue items</div><div class="mv">1</div><div class="md dn">Shareholder policy</div></div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">Complete governance artifact index — all three modules</span></div>
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>Ref</th><th>Artifact</th><th>Module</th><th>Owner</th><th>Approval level</th><th>Review cycle</th><th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">G-01</td><td>Group Governance Framework</td><td><span class="badge b-info">Module 1</span></td><td>Divan Gerber</td><td>Board</td><td>Annual</td><td><span class="badge b-success">Current</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">G-02</td><td>Board Charter</td><td><span class="badge b-info">Module 3</span></td><td>Co Secretary</td><td>Board</td><td>Annual</td><td><span class="badge b-success">Current</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">G-03</td><td>Board Skills Matrix &amp; Independence Assessment</td><td><span class="badge b-info">Module 1</span></td><td>Divan Gerber</td><td>Board</td><td>Annual</td><td><span class="badge b-success">Current</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">G-04</td><td>Board Evaluation Framework &amp; Results</td><td><span class="badge b-info">Module 1</span></td><td>Divan Gerber</td><td>Board</td><td>Annual</td><td><span class="badge b-success">Current</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">G-05</td><td>Corporate Calendar</td><td><span class="badge b-info">Module 1</span></td><td>Co Secretary</td><td>Board</td><td>Annual</td><td><span class="badge b-success">Current</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">G-06</td><td>Subsidiary Governance Framework</td><td><span class="badge b-info">Module 1</span></td><td>Divan Gerber</td><td>Board</td><td>Annual</td><td><span class="badge b-success">Current</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">G-07</td><td>Related-Party Transactions Register &amp; Policy</td><td><span class="badge b-info">Module 1</span></td><td>Divan Gerber / CFO</td><td>Board</td><td>Annual</td><td><span class="badge b-success">Current</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">G-08</td><td>Company Secretary Manual</td><td><span class="badge b-info">Module 1</span></td><td>Co Secretary</td><td>CEO</td><td>Annual</td><td><span class="badge b-success">Current</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">G-09</td><td>Shareholder Engagement Policy</td><td><span class="badge b-info">Module 1</span></td><td>CEO / GRC</td><td>Board</td><td>Annual</td><td><span class="badge b-danger">Overdue</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">G-10</td><td>Regulatory Correspondence Register</td><td><span class="badge b-info">Module 1</span></td><td>Divan Gerber</td><td>CEO</td><td>Live</td><td><span class="badge b-success">Active</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">G-11</td><td>Delegation of Authority Matrix</td><td><span class="badge b-info">Module 2</span></td><td>CEO / GRC</td><td>Board</td><td>Annual</td><td><span class="badge b-success">Current</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">G-12</td><td>King IV Application Register</td><td><span class="badge b-info">Module 2</span></td><td>Divan Gerber</td><td>Board</td><td>Annual</td><td><span class="badge b-success">Current</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">G-13</td><td>Whistle-Blower / Protected Disclosure Policy</td><td><span class="badge b-info">Module 2</span></td><td>Divan Gerber</td><td>Board</td><td>Annual</td><td><span class="badge b-warning">Due Dec 2025</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">G-14</td><td>Ethics &amp; Code of Conduct Policy</td><td><span class="badge b-info">Module 2</span></td><td>Divan Gerber</td><td>Board</td><td>Annual</td><td><span class="badge b-success">Current</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">G-15</td><td>Conflicts of Interest Policy &amp; Register</td><td><span class="badge b-info">Module 2</span></td><td>Divan Gerber</td><td>Board</td><td>Annual</td><td><span class="badge b-success">Current</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">G-16</td><td>Gift &amp; Entertainment Register</td><td><span class="badge b-info">Module 2</span></td><td>Divan Gerber</td><td>CEO</td><td>Live</td><td><span class="badge b-success">Active</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">G-17</td><td>Committee Terms of Reference (all 4)</td><td><span class="badge b-info">Module 3</span></td><td>Co Secretary / GRC</td><td>Board</td><td>Annual</td><td><span class="badge b-success">Current</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">G-18</td><td>Fit &amp; Proper Framework &amp; KI Register</td><td><span class="badge b-info">Module 3</span></td><td>Divan Gerber</td><td>CEO</td><td>Continuous</td><td><span class="badge b-warning">CPD gap — 1 KI</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">G-19</td><td>Policy Management Framework &amp; Lifecycle</td><td><span class="badge b-info">Module 3</span></td><td>Divan Gerber</td><td>CEO</td><td>Annual</td><td><span class="badge b-success">Current</span></td></tr>
+        <tr><td style="font-family:var(--font-mono);font-size:10px;">G-20</td><td>Director Induction Pack</td><td><span class="badge b-info">Module 3</span></td><td>Divan Gerber / Co Sec</td><td>Board</td><td>Standing</td><td><span class="badge b-success">Current</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="ch"><span class="ct">Open action items — governance suite</span></div>
+      <div class="check-row">
+        <div class="chk chk-n">!</div>
+        <div class="chk-body">
+          <div class="chk-title">G-09: Shareholder Engagement Policy — overdue</div>
+          <div class="chk-desc">Last reviewed Sep 2023. CEO and Divan Gerber to initiate immediately. ExCo approval Sep 2025, Board Oct 2025. King IV P3 gap until resolved.</div>
+        </div>
+      </div>
+      <div class="check-row">
+        <div class="chk chk-p">~</div>
+        <div class="chk-body">
+          <div class="chk-title">G-13: Whistle-Blower Policy — due Dec 2025</div>
+          <div class="chk-desc">Review to commence Oct 2025. Legal review and updated Protected Disclosures Act alignment required. Target Board approval Dec 2025.</div>
+        </div>
+      </div>
+      <div class="check-row">
+        <div class="chk chk-p">~</div>
+        <div class="chk-body">
+          <div class="chk-title">G-18: Fit &amp; Proper — Naledi CPD shortfall</div>
+          <div class="chk-desc">2 CPD hours outstanding. Webinar booked 15 Aug 2025. Divan Gerber to confirm and update FSCA records by 31 Aug 2025.</div>
+        </div>
+      </div>
+      <div class="check-row">
+        <div class="chk chk-p">~</div>
+        <div class="chk-body">
+          <div class="chk-title">Board skills gap — technology NED</div>
+          <div class="chk-desc">Board evaluation finding. Nominating Committee to commence search. Target appointment Q2 2026. Cyber induction Sep 2025 as interim measure.</div>
+        </div>
+      </div>
+      <div class="check-row">
+        <div class="chk chk-p">~</div>
+        <div class="chk-body">
+          <div class="chk-title">Board gender diversity gap</div>
+          <div class="chk-desc">Currently 20% — target 30% per Board Charter. To be addressed in next NED appointment cycle. Nominating Committee briefed.</div>
+        </div>
+      </div>
+      <div class="check-row" style="border-bottom:none;">
+        <div class="chk chk-p">~</div>
+        <div class="chk-body">
+          <div class="chk-title">King IV P16 — ESG / Responsible Investment Policy</div>
+          <div class="chk-desc">Formal ESG framework not yet documented. GRC to develop and present to Board Q1 2026. Currently partially applied only.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ch"><span class="ct">Governance programme — next steps</span></div>
+      <div class="block">
+        <div class="bt">July 2025 — Board meeting</div>
+        <div class="bb">Q2 GRC Report presented by Divan Gerber. Board resolutions sought on Cyber IRP and Third-Party Risk Policy. G-09 review formally tasked. Board cyber induction confirmed for September.</div>
+      </div>
+      <div class="block">
+        <div class="bt">August 2025 — CPD and KI compliance</div>
+        <div class="bb">Naledi Pieterse CPD completed and FSCA records updated. RPT-04 (Botha &amp; Associates) market rate opinion delivered to ARC. A. Botha recusal continued pending outcome.</div>
+      </div>
+      <div class="block">
+        <div class="bt">September 2025 — Board cyber induction</div>
+        <div class="bb">Half-day board cyber risk session facilitated by IT Manager and Divan Gerber. G-09 submitted to ExCo for approval. External board evaluation firm commissioned for FY 2025 cycle.</div>
+      </div>
+      <div class="block">
+        <div class="bt">October 2025 — Board meeting</div>
+        <div class="bb">G-09 Shareholder Engagement Policy submitted for Board approval. COFI Act preparedness briefing. Q3 GRC report. Whistle-blower Policy review commenced.</div>
+      </div>
+      <div class="block">
+        <div class="bt">Q1 2026 — strategic priorities</div>
+        <div class="bb">ESG / Responsible Investment Policy drafted and presented to Board. GRC platform selection finalised. External board evaluation completed. Technology NED shortlist developed.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert alert-success">
+    <div class="alert-bar"></div>
+    <div class="alert-body">
+      <div class="alert-title">Governance artifact suite — programme status</div>
+      <div class="alert-desc">All 20 governance artifacts across three modules have been designed, documented, and are under active management by Divan Gerber. 17 of 20 are fully current. 1 is overdue (G-09 — remediation in progress). 1 has a minor CPD gap (G-18 — resolved Aug 2025). 1 is due for scheduled review (G-13 — Dec 2025). The governance pillar of the GRC programme is operating at a Level 3.4 maturity — Managed level — with a clear roadmap to Level 4 by end of FY 2026.</div>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:1rem;">
+    <button onclick="sendPrompt('Now lets build all the Risk Management artifacts for the GRC program')" style="padding:10px 24px;font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);border:0.5px solid var(--color-border-secondary);">Continue to Risk Management artifacts ↗</button>
+  </div>
+</div>
+
+<!-- ══════════ ABOUT THIS PORTFOLIO ══════════ -->
+<div id="p3-about" class="page">
+  <div class="ph">
+    <div><div class="pt">About this portfolio</div><div class="ps">Context on what this site is, and what it isn't</div></div>
+  </div>
+
+  <div class="card">
+    <div class="sec-lbl">What this is</div>
+    <div class="field"><div class="fv">This site is a self-directed learning project built to demonstrate practical Governance, Risk &amp; Compliance and IT Audit capability. The company and board referenced throughout are fictional, created for this exercise — no real organisation, director, employee, board, financial figures, or confidential data are represented here.</div></div>
+
+    <div class="sec-lbl">How it was built</div>
+    <div class="field"><div class="fv">The frameworks, charters, terms of reference, and artefacts throughout reflect independent research into real industry standards and practices (King IV, JSE/FSCA requirements, and comparable governance frameworks), applied to a simulated environment. This is not a role I have held, and none of the reporting, approvals, or sign-offs shown represent actual organisational decisions.</div></div>
+
+    <div class="sec-lbl">Author</div>
+    <div class="field"><div class="fv">Built by Divan Gerber as an independent portfolio exercise.</div></div>
+  </div>
+</div>
+
+</div>
+
+<script>
+function showP3(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nt').forEach(t=>t.classList.remove('active'));
+  document.getElementById('p3-'+id).classList.add('active');
+  if(event && event.target) event.target.classList.add('active');
+}
+</script>
